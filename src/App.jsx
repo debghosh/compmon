@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Bell, TrendingDown, Zap, Users, DollarSign, Package, MessageSquare, CheckCircle, AlertTriangle, AlertCircle } from 'lucide-react';
+import { Bell, TrendingDown, Zap, Users, DollarSign, Package, MessageSquare, CheckCircle, AlertTriangle, AlertCircle, Settings } from 'lucide-react';
+import AdminPage from './AdminPage';
 
 const CompetitorMonitorDemo = () => {
   const [currentTime, setCurrentTime] = useState(new Date());
   const [activeTab, setActiveTab] = useState('live');
+  const [showAdmin, setShowAdmin] = useState(false);
   const [monitoring, setMonitoring] = useState(true);
   const [alerts, setAlerts] = useState([]);
   const [detectedChanges, setDetectedChanges] = useState([]);
@@ -202,7 +204,11 @@ const CompetitorMonitorDemo = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-6">
+    <>
+      {showAdmin ? (
+        <AdminPage onBack={() => setShowAdmin(false)} />
+      ) : (
+        <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-6">
       {/* Header */}
       <div className="max-w-7xl mx-auto mb-8">
         <div className="flex items-center justify-between mb-6">
@@ -213,6 +219,13 @@ const CompetitorMonitorDemo = () => {
             <p className="text-slate-400">Autonomous competitive intelligence powered by AI</p>
           </div>
           <div className="text-right">
+            <button
+              onClick={() => setShowAdmin(true)}
+              className="mb-2 px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg transition-all flex items-center gap-2 ml-auto"
+            >
+              <Settings className="w-4 h-4" />
+              Admin
+            </button>
             <div className="text-sm text-slate-400 mb-1">Current Time</div>
             <div className="text-2xl font-mono">{currentTime.toLocaleTimeString()}</div>
           </div>
@@ -467,7 +480,9 @@ const CompetitorMonitorDemo = () => {
           </div>
         )}
       </div>
-    </div>
+      </div>
+    )}
+    </>
   );
 };
 
